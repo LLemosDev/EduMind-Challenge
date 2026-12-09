@@ -25,3 +25,60 @@ Notebook, com navegador Google Chrome na dimensão de um iPhone SE: 375 x 667, s
 **Possível solução sugerida**:<br>
 Utilizar a notação `@media` no CSS para aplicar estilos responsivos e diferentes variando para cada dispositivo.<br>
 Rever a propriedade `width` na classe `.container` que apresenta largura fixa de 760px, sem adaptação para telas menores.<br>
+
+### 2 - Cálculo Incorreto do Resultado
+
+**Como Reproduzir**:<br>
+#### Situação 1<br>
+Preencha um nome para meta, selecione um valor para sua meta e um valor **não múltiplo** da sua meta para guardar por semana, em seguida clique em calcular
+
+#### Situação 2<br>
+Preencha um nome para meta, selecione um valor para sua meta e um valor **maior** que sua meta para guardar por semana, em seguida clique em calcular
+
+Exemplos de input para [Situação 1](#situação-1):
+#### Exemplo 1
+Nome da meta: Qualquer<br>
+Valor da meta: R$ 100.00<br>
+Valor a ser guardado por semana: R$ 9.00
+
+#### Exemplo 2
+Nome da meta: Qualquer<br>
+Valor da meta: R$ 50.50<br>
+Valor a ser guardado por semana: R$ 5.00
+<br>
+
+Exemplo de input para [Situação 2](#situação-2):
+#### Exemplo 3
+Nome da meta: Qualquer<br>
+Valor da meta: R$ 10<br>
+Valor a ser guardado por semana: R$ 11
+
+**Resultado Esperado**:<br> 
+[Situação 1](#situação-1)<br>
+Para o [Exemplo 1](#exemplo-1) era esperado o valor de 12 semanas<br>
+Para o [Exemplo 2](#exemplo-2) era esperado o valor de 11 semanas<br>
+
+[Situação 2](#situação-2)<br>
+Para o [Exemplo 3](#exemplo-3) era esperado o valor de 1 semana
+
+**Resultado Obtido**:<br>
+[Situação 1](#situação-1)<br> 
+Para o [Exemplo 1](#exemplo-1): 11 semanas<br>
+Para o [Exemplo 2](#exemplo-2): 10 semanas<br>
+
+[Situação 2](#situação-2)<br>
+Para o [Exemplo 3](#exemplo-3): 0 semanas
+
+
+**Gravidade:**<br> Alta, pois esse defeito representa um erro nas regras de negócio da aplicação
+
+**Dispositivo utilizado**:<br>
+Notebook, com navegador Google Chrome
+
+**Possível solução sugerida**:<br>
+O erro estava no arredondamento, para solucionar isso de forma rápida e simples basta trocar o `Math.floor()` por `Math.ceil()` que arredonda o resultado para cima, evitando o uso desnecessário de condicionais
+
+#### Sugestão
+```js
+var semanas = Math.ceil(meta / semanal);
+```
