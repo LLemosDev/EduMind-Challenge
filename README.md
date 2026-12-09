@@ -162,3 +162,29 @@ if(meta <= 0 || semanal <= 0){
 
 >[!Note]
 >**OBS:** Caso o usuário escolhesse um valor para a meta e colocasse R$ 0 no valor semanal, apareceria a mensagem `Guardando R$ 0,00 por semana, você atinge a meta em Infinity semanas.` Com a sugestão acima esse problema também já é resolvido
+
+### 5 - Link para Página Inexistente
+
+**Como Reproduzir**:<br>
+Clique no link "Ver dicas de economia" na parte inferior do formulário
+
+**Resultado Esperado**:<br>
+Redirecionamento para a página que contém dicas de economia, conforme indicado no link
+
+**Resultado Obtido**:<br>
+Erro de arquivo inexistente, o navegador tenta acessar `dicas-de-economia.html`, mas a página não existe
+
+**Gravidade**:<br>
+Baixa, pois é uma funcionalidade secundária e não compromete o funcionamento do simulador
+
+**Dispositivo utilizado**:<br>
+Notebook, com navegador Google Chrome
+
+
+**Possível Solução Sugerida**:<br>
+Verificar com o responsável pelo envio se a página dicas-de-economia.html deveria fazer parte do projeto. Caso ela tenha sido omitida, disponibilizar o arquivo no diretório esperado. Caso contrário, ajustar o link para um destino válido ou removê-lo.<br>
+
+**Sugestão Temporária**:<br>
+Enquanto a finalidade do link não for confirmada, ocultar temporariamente o link ou desabilitar sua interação, evitando que o usuário seja direcionado para uma página inexistente.
+Não seria recomendado utilizar apenas `href="#"` pois isso poderia causar a impressão que o link funciona, sendo que ele não redirecionaria o usuário para uma nova página
+
