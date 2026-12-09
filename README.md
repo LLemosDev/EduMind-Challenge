@@ -188,3 +188,46 @@ Verificar com o responsável pelo envio se a página dicas-de-economia.html deve
 Enquanto a finalidade do link não for confirmada, ocultar temporariamente o link ou desabilitar sua interação, evitando que o usuário seja direcionado para uma página inexistente.
 Não seria recomendado utilizar apenas `href="#"` pois isso poderia causar a impressão que o link funciona, sendo que ele não redirecionaria o usuário para uma nova página
 
+### 6 - Ausência de Suporte a Tecla Enter
+**Como Reproduzir**:<br>
+Preencha um nome para meta, preencha os valores de meta e semanal, pressione a tecla `Enter` do seu teclado
+
+**Resultado Esperado**:<br>
+Cálculo efetuado e mensagem de resultado final aparecendo na tela
+
+**Resultado Obtido**:<br>
+Nada acontece
+
+**Gravidade**:<br>
+Baixa, pois é apenas uma limitação de usabilidade, que impede o usuário de executar o cálculo pelo teclado, ainda assim prejudica a sua experiência
+
+**Dispositivo utilizado**:<br>
+Notebook, com navegador Google Chrome
+
+
+**Possível Solução Sugerida**:<br>
+Colocar os campos e botões dentro de um formulário com evento `submit`, o que permitiria que o cálculo fosse executado tanto pelo teclado quanto pelo botão, e alterar o JavaScript, substituindo o `EventListener` do botão de calcular por um `EventListener` para o formulário, e dentro dele um `event.preventDefault()` para que a página não seja recarregada<br>
+
+**Sugestões**:<br>
+
+Código para adicionar formulário
+```html
+<form id="formulario">
+    <!-- Outros campos de input -->
+
+    <div class="botoes">
+        <button id="calcular" type="submit">Calcular</button>
+        <button id="limpar" type="button">Limpar</button>
+  </div>
+</form>
+```
+<br>
+
+Código para mudar no JavaScript
+```js
+document.getElementById('formulario').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    // Lógica do cálculo se mantém inalterada
+});
+```
