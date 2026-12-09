@@ -127,12 +127,14 @@ Valor da meta: 10<br>
 Valor semanal: -1<br>
 Resultado: `Guardando R$ -1,00 por semana, você atinge a sua meta em -10 semanas.`<br>
 
->[!Note] Note que o usuário poderia colocar dois valores negativos resultando em uma quantidade de semanas positivas, mas ainda assim, ele não deveria ser capaz de colocar valores negativos.
+>[!Note]
+>Note que o usuário poderia colocar dois valores negativos resultando em uma quantidade de semanas positivas, mas ainda assim, ele não deveria ser capaz de colocar valores negativos.
 
 **Gravidade**:<br>
 Média, apenas uma falta de validação podendo ser corrigida facilmente, mas que permite o usuário de realizar cálculos com informações inválidas, apresentando resultados sem sentido
 
->[!Note] Embora esse desafio tenha apenas Frontend, as validações de campo devem ser feitas tanto no Backend quanto no Frontend, **nunca** se deve confiar no cliente
+>[!Note]
+>Embora esse desafio tenha apenas Frontend, as validações de campo devem ser feitas tanto no Backend quanto no Frontend, **nunca** se deve confiar no cliente
 
 **Dispositivo utilizado**:<br>
 Notebook, com navegador Google Chrome
