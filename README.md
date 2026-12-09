@@ -82,3 +82,30 @@ O erro estava no arredondamento, para solucionar isso de forma rápida e simples
 ```js
 var semanas = Math.ceil(meta / semanal);
 ```
+
+### 3 - Botão de Limpar com Funcionamento Incompleto
+
+**Como Reproduzir**:<br>
+Preencha um nome para a meta, selecione quaisquer valores para meta e semanal e clique no botão de calcular e em seguida no botão de limpar
+
+**Resultado Esperado**:<br>
+Reset total de todos os campos de input e a mensagem de resultado não aparecendo na tela
+
+**Resultado Obtido**:<br>
+Campos de input limpos, mas mensagem de resultado permaneceu na tela
+
+**Gravidade**:<br>
+Baixa, apenas um erro no evento do botão de limpar, podendo ser corrigido facilmente
+
+**Dispositivo utilizado**:<br>
+Notebook, com navegador Google Chrome
+
+**Possível solução sugerida**:<br>
+Alterar o `EventListener` do botão limpar, adicionando o elemento HTML que contém a mensagem de resultado e limpando o conteúdo dentro dele
+
+#### Sugestão<br>
+Código que poderia ser colocado no final da função `EventListener` do botão limpar
+```js
+resultado.textContent = '';
+resultado.style.display = 'none'
+```
