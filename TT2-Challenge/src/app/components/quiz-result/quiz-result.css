@@ -5,24 +5,24 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 1rem 0 2rem;
+  padding: 0.5rem 0 1.5rem;
 }
 
 .badge-circle {
-  width: 112px;
-  height: 112px;
+  width: 96px;
+  height: 96px;
   border-radius: var(--radius-full);
   background-color: var(--color-accent-light);
   border: 3px solid var(--color-accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .badge-circle img {
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
 }
 
@@ -39,27 +39,27 @@
 }
 
 .score-header {
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
 }
 
 .score-big {
-  font-size: 2.75rem;
+  font-size: 2.4rem;
   font-weight: 800;
   color: var(--color-primary);
   line-height: 1.1;
 }
 
 .score-subtitle {
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: var(--color-text-main);
-  margin-top: 0.25rem;
+  margin-top: 0.2rem;
 }
 
 /* Lista de acertos/erros por pergunta */
 .summary-list {
   list-style: none;
   width: 100%;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
   text-align: left;
 }
 
@@ -67,7 +67,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.85rem 0.25rem;
+  padding: 0.65rem 0.25rem;
   border-bottom: 1px solid var(--color-border);
   font-size: 0.95rem;
   color: var(--color-text-main);
@@ -93,7 +93,7 @@
 
 .btn-outline {
   width: 100%;
-  padding: 0.9rem 1.5rem;
+  padding: 0.85rem 1.5rem;
   background-color: var(--color-surface);
   color: var(--color-primary);
   border: 2px solid var(--color-primary);
@@ -111,4 +111,19 @@
 .btn-outline:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+.badge-circle.badge-gold {
+  background-color: #FEF3C7;
+  border-color: #FBBF24;
+}
+
+.badge-circle.badge-silver {
+  background-color: #F1F5F9;
+  border-color: #94A3B8;
+}
+
+.badge-circle.badge-bronze {
+  background-color: #FFEDD5;
+  border-color: #EA580C;
 }

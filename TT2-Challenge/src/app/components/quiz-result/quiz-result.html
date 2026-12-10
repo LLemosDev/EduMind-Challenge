@@ -1,6 +1,6 @@
 <section class="result-container">
-  <div class="badge-circle" role="img" aria-label="Ícone de conquista por concluir o quiz">
-    <img src="assets/achievement.png" alt="Ícone de conquista" />
+  <div class="badge-circle" [class]="achievementImage.themeClass" role="img" aria-label="Ícone de conquista por concluir o quiz">
+    <img [src]="achievementImage.image" [alt]="achievementImage.alt" />
   </div>
 
   <header class="score-header">

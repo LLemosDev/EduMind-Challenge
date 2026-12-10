@@ -99,7 +99,7 @@
   background-color: var(--color-error-bg);
   border-color: var(--color-error-border);
   color: var(--color-error-text);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .status-icon {
