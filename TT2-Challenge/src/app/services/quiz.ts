@@ -98,12 +98,13 @@ export class QuizService {
     this.completed = false;
   }
 
-  get feedback(): string{
+  get feedback(): [boolean, string]{
     let question = this.currentQuestion;
+    let isCorrect = this.answers[this.currentQuestionIndex] === question.correctAlternative;
 
-    return this.answers[this.currentQuestionIndex] === question.correctAlternative
-      ? question.feedbackCorrect
-      : question.feedbackIncorrect
+    return [
+      isCorrect,
+      isCorrect ? question.feedbackCorrect: question.feedbackIncorrect
+    ]
   }
-
 }
