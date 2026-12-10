@@ -29,8 +29,21 @@
   display: block;
 }
 
-.lesson-content p {
+.lesson-content ::ng-deep p {
   font-size: 1rem;
   color: var(--color-text-main);
-  line-height: 1.6;
+  line-height: 1.65;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  margin-bottom: 0.9rem;
+}
+
+.lesson-content ::ng-deep p:last-child {
+  margin-bottom: 0;
+}
+
+.lesson-content ::ng-deep strong {
+  color: var(--color-primary-dark);
+  font-weight: 700;
 }

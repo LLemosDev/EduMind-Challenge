@@ -10,7 +10,5 @@
     />
   </figure>
 
-  <div class="lesson-content">
-    <p>{{ lesson.content }}</p>
-  </div>
+  <div class="lesson-content" [innerHtml]="lesson.content"></div>
 </section>
