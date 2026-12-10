@@ -1,1 +1,21 @@
-<p>quiz-result works!</p>
+<section>
+  <h2>Quiz concluído!</h2>
+
+  <p>
+    Você acertou {{ _quizService.score }}
+    de {{ _quizService.questions.length }} perguntas.
+  </p>
+
+  @for(answer of _quizService.answers; track $index){
+    <p>
+        Pergunta {{ $index + 1 }}:
+        {{ answer === _quizService.questions[$index].correctAlternative
+            ? '✔ acertou'
+            : '✘ errou' }}
+    </p>
+    }
+
+  <button type="button" (click)="restartQuiz()">
+    Refazer atividade
+  </button>
+</section>

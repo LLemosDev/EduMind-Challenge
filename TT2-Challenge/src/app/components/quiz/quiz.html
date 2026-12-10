@@ -1,1 +1,71 @@
-<p>quiz works!</p>
+<section class="quiz-container">
+
+  <header>
+    <p>
+      Pergunta {{ _quizService.currentQuestionIndex + 1 }}
+      de {{ _quizService.questions.length }}
+    </p>
+  </header>
+
+  <form
+    [formGroup]="answerForm"
+    (ngSubmit)="confirmAnswer()"
+  >
+
+    <fieldset [disabled]="_quizService.isConfirmed">
+
+      <legend>
+        {{ _quizService.currentQuestion.statement }}
+      </legend>
+
+      @for (alternative of _quizService.currentQuestion.alternatives; track $index) {
+
+        <label>
+          <input
+            type="radio"
+            formControlName="alternative"
+            [value]="$index"
+          />
+
+          {{ alternative }}
+        </label>
+      }
+
+    </fieldset>
+
+    @if (!_quizService.isConfirmed) {
+      <button
+        type="submit"
+        [disabled]="answerForm.invalid"
+      >
+        Confirmar resposta
+      </button>
+    }
+
+  </form>
+
+  @if (_quizService.isConfirmed) {
+
+    <section
+      aria-live="polite"
+      aria-atomic="true"
+    >
+
+      <p>{{ _quizService.feedback }}</p>
+    </section>
+
+    <button
+      type="button"
+      (click)="nextQuestion()"
+    >
+      {{
+        _quizService.currentQuestionIndex
+          === _quizService.questions.length - 1
+          ? 'Ver resultado'
+          : 'Próxima pergunta'
+      }}
+    </button>
+
+  }
+
+</section>
