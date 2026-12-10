@@ -1,1 +1,16 @@
-<p>micro-lesson works!</p>
+<section class="micro-lesson">
+  <header>
+    <h2>{{ lesson.title }}</h2>
+  </header>
+
+  <figure>
+    <img
+      [src]="lesson.image"
+      [alt]="'Ilustração sobre ' + lesson.title"
+    />
+  </figure>
+
+  <div class="lesson-content">
+    <p>{{ lesson.content }}</p>
+  </div>
+</section>
