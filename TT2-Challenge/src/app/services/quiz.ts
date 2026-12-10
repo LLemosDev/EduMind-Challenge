@@ -107,4 +107,13 @@ export class QuizService {
       isCorrect ? question.feedbackCorrect: question.feedbackIncorrect
     ]
   }
+
+  get progressPercentage(): number {
+  if (this.completed) {
+    return 100;
+  }
+
+  return (this.currentQuestionIndex  / this.questions.length) * 100;
+}
+
 }
