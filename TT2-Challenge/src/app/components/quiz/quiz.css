@@ -1,0 +1,154 @@
+.quiz-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.question-counter {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.quiz-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.options-group {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.question-statement {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin-bottom: 1rem;
+  line-height: 1.35;
+}
+
+/* Cartão de alternativa */
+.option-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.15rem;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--color-text-main);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.option-card:hover {
+  border-color: var(--color-primary);
+}
+
+/* Esconde o radio visualmente mas mantém acessível para teclado/leitores */
+.option-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Destaque de foco via teclado (Acessibilidade) */
+.option-card:has(input[type="radio"]:focus-visible) {
+  outline: 2px solid;
+  outline-offset: 2px;
+}
+
+/* Estado selecionado APENAS antes de confirmar */
+.options-group:not(:disabled) .option-card:has(input[type="radio"]:checked) {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  font-weight: 600;
+}
+
+/* Bloqueio após confirmar */
+.options-group:disabled .option-card {
+  cursor: default;
+}
+
+.options-group:disabled .option-card:hover {
+  border-color: var(--color-border);
+}
+
+/* Estado: Alternativa Correta */
+.options-group:disabled .option-card.is-correct,
+.options-group:disabled .option-card.is-correct:hover {
+  background-color: var(--color-success-bg);
+  border-color: var(--color-success-border);
+  color: var(--color-success-text);
+  font-weight: 700;
+}
+
+/* Estado: Alternativa Incorreta selecionada */
+.options-group:disabled .option-card.is-incorrect,
+.options-group:disabled .option-card.is-incorrect:hover {
+  background-color: var(--color-error-bg);
+  border-color: var(--color-error-border);
+  color: var(--color-error-text);
+  font-weight: 600;
+}
+
+.status-icon {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* Caixa de feedback */
+.feedback-box {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.feedback-correct {
+  background-color: #a6fc9e;
+  color: var(--color-success-text);
+}
+
+.feedback-incorrect {
+  background-color: var(--color-error-bg);
+  color: var(--color-error-text);
+}
+
+/* Botões de ação (Confirmar / Próxima pergunta) */
+.btn-primary {
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

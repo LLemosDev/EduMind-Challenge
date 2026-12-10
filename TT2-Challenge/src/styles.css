@@ -1,1 +1,44 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  /* Cores principais do mockup */
+  --color-primary: #0F766E;
+  --color-primary-dark: #0B5B54;
+  --color-primary-light: #CCFBF1;
+  --color-accent: #FBBF24;
+  --color-accent-light: #FEF3C7;
+
+  /* Estados semânticos (Acerto / Erro) */
+  --color-success-bg: #DCFCE7;
+  --color-success-border: #16A34A;
+  --color-success-text: #14532D;
+
+  --color-error-bg: #FEE2E2;
+  --color-error-border: #DC2626;
+  --color-error-text: #7F1D1D;
+
+  /* Neutros */
+  --color-bg-app: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-text-main: #1E293B;
+  --color-text-muted: #64748B;
+  --color-border: #CBD5E1;
+
+  /* Espaçamentos e bordas */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--color-bg-app);
+  color: var(--color-text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}

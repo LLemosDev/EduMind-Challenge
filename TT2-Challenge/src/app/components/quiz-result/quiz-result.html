@@ -1,21 +1,44 @@
-<section>
-  <h2>Quiz concluído!</h2>
+<section class="result-container">
+  <div class="badge-circle" role="img" aria-label="Ícone de conquista por concluir o quiz">
+    <!-- Quando escolher sua imagem, substitua este SVG por:
+         <img src="assets/images/conquista.png" alt="Ícone de conquista" /> -->
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+      <path d="M4 22h16"/>
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+    </svg>
+  </div>
 
-  <p>
-    Você acertou {{ _quizService.score }}
-    de {{ _quizService.questions.length }} perguntas.
-  </p>
-
-  @for(answer of _quizService.answers; track $index){
-    <p>
-        Pergunta {{ $index + 1 }}:
-        {{ answer === _quizService.questions[$index].correctAlternative
-            ? '✔ acertou'
-            : '✘ errou' }}
+  <header class="score-header">
+    <h2 class="sr-only">Quiz concluído!</h2>
+    <p class="score-big">
+      {{ _quizService.score }} de {{ _quizService.questions.length }}
     </p>
-    }
+    <p class="score-subtitle">acertos no quiz</p>
+  </header>
 
-  <button type="button" (click)="restartQuiz()">
-    Refazer atividade
-  </button>
+  <ul class="summary-list">
+    @for (answer of _quizService.answers; track $index) {
+      <li class="summary-item">
+        <span>Pergunta {{ $index + 1 }}:</span>
+        <span
+          [class.text-correct]="answer === _quizService.questions[$index].correctAlternative"
+          [class.text-incorrect]="answer !== _quizService.questions[$index].correctAlternative"
+        >
+          {{ answer === _quizService.questions[$index].correctAlternative
+              ? '✔ acertou'
+              : '✘ errou' }}
+        </span>
+      </li>
+    }
+  </ul>
+
+  <div class="result-actions">
+    <button type="button" class="btn-outline" (click)="restartQuiz()">
+      Refazer atividade
+    </button>
+  </div>
 </section>

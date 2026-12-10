@@ -1,1 +1,30 @@
-<router-outlet></router-outlet>
+<header class="app-header">
+  <div class="header-content">
+    <h1 class="brand-title">EduMind$</h1>
+    @if (_quizService.completed){
+      <p class="trail-info">Trilha Primeiros passos · Resultado do Quiz </p>
+    }
+    @else{
+      <p class="trail-info">Trilha Primeiros passos · Lição
+        {{ _quizService.currentQuestionIndex + 1 }} de {{ _quizService.questions.length }}
+      </p>
+    }
+    <div
+      class="progress-track"
+      role="progressbar"
+      [attr.aria-valuenow]="_quizService.progressPercentage"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-label="Progresso na atividade"
+    >
+      <div
+        class="progress-fill"
+        [style.width.%]="_quizService.progressPercentage"
+      ></div>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+  <router-outlet></router-outlet>
+</main>

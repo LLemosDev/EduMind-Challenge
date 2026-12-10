@@ -1,33 +1,46 @@
 <section class="quiz-container">
 
-  <header>
-    <p>
-      Pergunta {{ _quizService.currentQuestionIndex + 1 }}
-      de {{ _quizService.questions.length }}
+  <header class="quiz-header">
+    <p class="question-counter">
+      PERGUNTA {{ _quizService.currentQuestionIndex + 1 }}
+      DE {{ _quizService.questions.length }}
     </p>
   </header>
 
   <form
+    class="quiz-form"
     [formGroup]="answerForm"
     (ngSubmit)="confirmAnswer()"
   >
 
-    <fieldset [disabled]="_quizService.isConfirmed">
+    <fieldset class="options-group" [disabled]="_quizService.isConfirmed">
 
-      <legend>
+      <legend class="question-statement">
         {{ _quizService.currentQuestion.statement }}
       </legend>
 
       @for (alternative of _quizService.currentQuestion.alternatives; track $index) {
-
-        <label>
+        <label
+          class="option-card"
+          [class.is-correct]="_quizService.isConfirmed && $index === _quizService.currentQuestion.correctAlternative"
+          [class.is-incorrect]="_quizService.isConfirmed && !_quizService.feedback[0] && answerForm.get('alternative')?.value === $index"
+        >
           <input
             type="radio"
             formControlName="alternative"
             [value]="$index"
           />
 
-          {{ alternative }}
+          <span class="option-text">
+            {{ alternative }}
+          </span>
+
+          @if (_quizService.isConfirmed && $index === _quizService.currentQuestion.correctAlternative) {
+            <span class="status-icon" aria-hidden="true">✔</span>
+          }
+          @if (_quizService.isConfirmed && !_quizService.feedback[0] && answerForm.get('alternative')?.value === $index) {
+            <span class="status-icon" aria-hidden="true">✘</span>
+          }
         </label>
       }
 
@@ -36,6 +49,7 @@
     @if (!_quizService.isConfirmed) {
       <button
         type="submit"
+        class="btn-primary"
         [disabled]="answerForm.invalid"
       >
         Confirmar resposta
@@ -45,17 +59,19 @@
   </form>
 
   @if (_quizService.isConfirmed) {
-
     <section
+      class="feedback-box"
+      [class.feedback-correct]="_quizService.feedback[0]"
+      [class.feedback-incorrect]="!_quizService.feedback[0]"
       aria-live="polite"
       aria-atomic="true"
     >
-
-      <p>{{ _quizService.feedback }}</p>
+      <p><b>{{ _quizService.feedback[1] }}</b></p>
     </section>
 
     <button
       type="button"
+      class="btn-primary"
       (click)="nextQuestion()"
     >
       {{
@@ -65,7 +81,6 @@
           : 'Próxima pergunta'
       }}
     </button>
-
   }
 
 </section>

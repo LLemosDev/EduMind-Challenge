@@ -1,0 +1,37 @@
+.micro-lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.micro-lesson header h2 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  line-height: 1.2;
+}
+
+.micro-lesson figure {
+  width: 100%;
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-primary-light);
+  border: 2px dashed var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.micro-lesson figure img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  display: block;
+}
+
+.lesson-content p {
+  font-size: 1rem;
+  color: var(--color-text-main);
+  line-height: 1.6;
+}
