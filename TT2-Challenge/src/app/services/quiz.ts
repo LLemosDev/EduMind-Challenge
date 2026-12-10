@@ -12,9 +12,9 @@ export class QuizService {
       id: 1,
       statement: 'Qual destes itens é uma necessidade para o Lucas?',
       alternatives: [
-        'Uma capa nova para o celular',
-        'Um caderno para as aulas',
-        'Um lanche na cantina'
+        'a) Uma capa nova para o celular',
+        'b) Um caderno para as aulas',
+        'c) Um lanche na cantina'
         
       ],
       correctAlternative: 1,
@@ -25,9 +25,9 @@ export class QuizService {
       id: 2,
       statement: 'Qual atitude ajuda a separar necessidade de desejo antes de comprar?',
       alternatives: [
-        'Comprar logo para não perder a promoção',
-        'Esperar 48 horas e perguntar se precisa mesmo',
-        'Comprar o que os amigos têm'
+        'a) Comprar logo para não perder a promoção',
+        'b) Esperar 48 horas e perguntar se precisa mesmo',
+        'c) Comprar o que os amigos têm'
       ],
       correctAlternative: 1,
       feedbackCorrect: 'Isso! Esperar ajuda a evitar compras por impulso.',
@@ -37,9 +37,9 @@ export class QuizService {
       id: 3,
       statement: 'Bianca tem R$ 50,00 de mesada. Ela precisa pagar R$ 20,00 de condução nesta semana e quer um lanche de R$ 35,00. O que faz mais sentido?',
       alternatives: [
-        'Comprar o lanche e ver depois como paga a condução',
-        'Pagar a condução e usar o que sobra com o lanche ou guardar',
-        'Pedir dinheiro emprestado para fazer os dois'
+        'a) Comprar o lanche e ver depois como paga a condução',
+        'b) Pagar a condução e usar o que sobra com o lanche ou guardar',
+        'c) Pedir dinheiro emprestado para fazer os dois'
       ],
       correctAlternative: 1,
       feedbackCorrect: 'Muito bem! Primeiro a necessidade, depois o desejo.',
