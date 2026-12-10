@@ -1,6 +1,31 @@
 # EduMind-Challenge
 Repositório para desafio de bolsa no projeto EduMind
 
+## Parte 2: Acessibilidade
+
+Para garantir que a interface seja utilizável por diferentes perfis de estudantes, incluindo pessoas que navegam via teclado ou tecnologias assistivas (leitores de tela), foram aplicadas as seguintes práticas de acessibilidade:
+
+* **Idioma e Hifenização Semântica:** Configuração explícita de `lang="pt-BR"` na tag raiz `<html>` do `index.html`, assegurando que leitores de tela utilizem a síntese de voz correta em português e que o mecanismo de hifenização automática (`hyphens: auto`) divida as sílabas corretamente nos textos justificados da microlição.
+* **Contraste de Cores e Independência Cromática:**
+  * Uso de paleta com alto contraste entre texto principal, superfícies brancas (`--color-surface`) e a cor primária verde-petróleo (`--color-primary: #0F766E`), além de destaques em âmbar (`--color-accent: #FBBF24`) para estados ativos e barra de progresso.
+  * Os feedbacks de acerto e erro no quiz e na tela de resultados não dependem exclusivamente de cor (verde/vermelho): são acompanhados por bordas espessas diferenciadas, textos explicativos claros e ícones/indicadores explícitos (`✔ acertou` / `✖ errou`).
+* **Textos Alternativos (`alt`) Descritivos e Dinâmicos:**
+  * Inclusão de atributo `alt` significativo na ilustração da microlição.
+  * Na tela de resultados, o atributo `alt` da medalha de conquista é gerado dinamicamente conforme o desempenho do usuário (medalha de ouro para `3/3`, prata para `2/3` e bronze para `1/3` ou `0/3`), comunicando o resultado real em vez de uma descrição genérica.
+* **Rótulos, Semântica HTML e Regiões Vivas (`ARIA`):**
+  * Uso de tags semânticas (`<header>`, `<main>`, `<section>`, `<figure>`, listas `<ul>/<li>` e `<button type="button">`) para estruturar a hierarquia da página.
+  * Rótulos explícitos e estados semânticos nas alternativas do quiz, bloqueando alterações após a confirmação da resposta (`disabled` / estados travados).
+  * Aplicação de `aria-live="polite"` e `aria-atomic="true"` na caixa de feedback (`feedback-box`) para que leitores de tela anunciem automaticamente a explicação assim que o usuário confirma a resposta, sem interromper abruptamente a leitura atual.
+  * Uso da classe utilitária `.sr-only` (visualmente oculta, mas acessível a leitores de tela) para manter títulos estruturais na tela de resultados sem poluir o layout visual.
+* **Navegação por Teclado e Gerenciamento de Foco:**
+  * Todos os controles interativos (alternativas, botão de confirmar, avançar e refazer atividade) são acessíveis sequencialmente via tecla `Tab` e acionáveis com `Enter` ou `Espaço`.
+  * Estilização dedicada de foco via `:focus-visible` (anel de contorno em destaque com `outline-offset`), tornando evidente qual elemento está ativo no teclado sem exibir bordas indesejadas no clique do mouse.
+  * Ao confirmar uma resposta no quiz, o foco é transferido programaticamente para o botão **Próxima pergunta** (`focus({ preventScroll: true })`) combinado com rolagem suave (`scrollIntoView`), permitindo que usuários de teclado avancem para a próxima etapa pressionando `Enter` diretamente e evitando que o botão fique oculto fora da área visível em telas menores.
+* **Responsividade e Layout Adaptativo (`@media`):**
+  * **Abordagem Mobile-First (`@media (min-width: 768px)`):** Em telas menores (`< 768px`), o layout utiliza CSS Grid em coluna única (`grid-template-columns: 1fr`), empilhando o texto da microlição acima do quiz para facilitar a leitura sem apertos horizontais. A partir de `768px` (desktop), a *media query* reorganiza a grade para duas colunas (`grid-template-columns: 1fr 1fr`) alinhadas pelo topo (`align-items: start`), permitindo consultar o conteúdo teórico e responder às perguntas lado a lado.
+  * **Cabeçalho e Barra de Progresso Fixos Apenas no Mobile (`position: sticky`):** Como o empilhamento vertical no celular exige rolagem para percorrer a microlição e o quiz, o cabeçalho com o título da trilha e a barra de progresso foi fixado no topo com `position: sticky; top: 0` e sombra sutil, mantendo o senso de localização e avanço sempre visível sem sobrepor o conteúdo inicial. No desktop (`>= 768px`), a *media query* retorna o cabeçalho para `position: static` e compacta os espaçamentos verticais da tela de resultados para que todo o resumo caiba na altura da janela sem rolagem desnecessária.
+  * **Tipografia Fluida:** Uso de unidades relativas (`rem`) para fontes e espaçamentos, combinadas com `hyphens: auto` nos parágrafos justificados para evitar lacunas exageradas entre palavras em telas estreitas.
+
 ## 3. Relatório de Testes
 
 Defeitos encontrados no arquivo `pagina_teste.html`, acompanhados dos passos para reproduzi-los, resultado esperado, resultado obtido, gravidade, dispositivo/navegador utilizado e uma possível solução para o problema
