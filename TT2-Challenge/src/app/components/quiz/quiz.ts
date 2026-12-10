@@ -1,6 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Injector, viewChild, ElementRef, afterNextRender } from '@angular/core';
 import { QuizService } from '../../services/quiz';
-import { Question } from '../../models/question';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -14,6 +13,8 @@ export class Quiz {
 
   _quizService: QuizService = inject(QuizService);  // dependency injection
   private router: Router = inject(Router)
+  private readonly injector = inject(Injector);
+  private readonly nextButton = viewChild<ElementRef<HTMLButtonElement>>('nextBtn');
 
   answerForm = new FormGroup({
     alternative: new FormControl(null as number | null, Validators.required)
@@ -32,6 +33,15 @@ export class Quiz {
 
     this._quizService.selectAlternative(alternative);
     this._quizService.confirmAnswer();
+
+    // Execute once right after angular renderize button in the DOM
+    afterNextRender(() => {
+      const btn = this.nextButton()?.nativeElement;
+      if (btn) {
+        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        btn.focus({ preventScroll: true });
+      }
+    }, { injector: this.injector });
   }
 
   nextQuestion(): void {
