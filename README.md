@@ -1,6 +1,10 @@
 # EduMind-Challenge
 Repositório para desafio de bolsa no projeto EduMind
 
+## 🌐 Acesse a aplicação
+Acesse a aplicação publicada no Netlify<br>
+**https://edumind-challenge.netlify.app/lesson**
+
 ## Parte 1: Como Rodar o Projeto e Decisões de Arquitetura
 
 ### a) Instruções para Abrir e Rodar o Projeto
