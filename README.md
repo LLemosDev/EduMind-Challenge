@@ -1,6 +1,90 @@
 # EduMind-Challenge
 Repositório para desafio de bolsa no projeto EduMind
 
+## Parte 1: Como Rodar o Projeto e Decisões de Arquitetura
+
+### a) Instruções para Abrir e Rodar o Projeto
+
+#### Pré-requisitos
+Para executar a aplicação localmente, certifique-se de ter instalados em sua máquina:
+* **Node.js** (versão LTS compatível com Angular 21, ex.: Node 20+ ou 22+) e gerenciador de pacotes **npm**
+* **Angular CLI** na versão **21.2.32** (`npm install -g @angular/cli@21.2.32`)
+
+Todas as dependências do projeto e scripts de execução estão declarados no arquivo **`package.json`** na raiz do repositório.
+
+#### Passo a Passo de Execução
+1. **Clone o repositório e acesse a pasta do projeto:**
+   ```bash
+   git clone <url-do-repositorio>
+   cd <nome-da-pasta-do-projeto>
+   ```
+2. **Instale as dependências listadas no `package.json`:**
+   ```bash
+   npm install
+   ```
+3. **Inicie o servidor de desenvolvimento:**
+   ```bash
+   ng serve
+   ```
+   *(Ou execute `npm start`)*
+4. **Acesse no navegador:**
+   Abra `http://localhost:4200/`. A aplicação recarregará automaticamente caso você altere qualquer arquivo-fonte.
+
+---
+
+### b) Decisões de Arquitetura e Design
+
+O projeto foi desenvolvido utilizando **Angular com Componentes Standalone**, priorizando código limpo, semântico, separação clara de responsabilidades e aderência fiel à identidade visual proposta (paleta baseada em verde-petróleo `--color-primary: #0F766E` e âmbar `--color-accent: #FBBF24`, centralizada via variáveis CSS globais no `styles.css`).
+
+#### Estrutura de Pastas e Responsabilidades
+
+```text
+public/
+├── favicon.ico
+└── assets/
+    ├── achievement.png      # Medalha de ouro (3/3 acertos)
+    ├── achievement2.png     # Medalha de prata (2/3 acertos)
+    ├── achievement3.png     # Medalha de bronze (0/3 ou 1/3 acertos)
+    └── micro-lesson.png     # Ilustração principal da microlição
+
+src/app/
+├── components/
+│   ├── micro-lesson/        # Exibe o conteúdo teórico formatado ("Necessidade x Desejo") e a ilustração
+│   ├── quiz/                # Gerencia a exibição das perguntas, alternativas, estados visuais e feedback imediato
+│   └── quiz-result/         # Apresenta a medalha dinâmica, placar final, resumo por questão e botão de reinício
+├── guards/                  # Guarda de rota funcional (quizCompletedGuard) que protege o acesso direto à tela de resultados
+├── models/                  # Interfaces e tipagens TypeScript (estrutura da microlição, perguntas, alternativas e feedback)
+├── pages/
+│   └── lesson-page/         # Página contêiner que integra a microlição e o quiz em um grid responsivo (lado a lado no desktop, empilhado no mobile)
+└── services/                # Serviço centralizado (QuizService) que mantém o estado reativo do quiz, pontuação, progresso e regras de validação
+```
+
+#### Fluxo de Execução da Aplicação
+
+O fluxo da aplicação é organizado em etapas sequenciais, desde a apresentação do conteúdo teórico até a exibição dos resultados do questionário:
+
+* **Inicialização:** Ao acessar a aplicação, o Angular Router carrega a `lesson-page`, responsável por integrar os componentes da microlição e do quiz. O `QuizService` disponibiliza o estado inicial da atividade.
+
+* **Apresentação da Microlição:** O componente `micro-lesson` apresenta o conteúdo teórico armazenado em estruturas TypeScript, permitindo que o estudante consulte os conceitos antes de responder às questões.
+
+* **Execução do Quiz:** O componente `quiz` apresenta as perguntas e alternativas. O estudante seleciona uma alternativa e confirma sua resposta, acionando a lógica centralizada no `QuizService`.
+
+* **Validação e Feedback:** O serviço verifica se a alternativa selecionada está correta, atualiza a pontuação e registra o feedback correspondente. Após a confirmação, a resposta é bloqueada para evitar alterações, permitindo que o estudante avance para a próxima pergunta.
+
+* **Conclusão da Atividade:** Após responder às três perguntas, o serviço atualiza o estado de conclusão do quiz, permitindo a navegação para a rota `/resultado`.
+
+* **Exibição dos Resultados:** O `quizCompletedGuard` verifica se a atividade foi concluída antes de permitir o acesso à rota de resultados. Em seguida, o componente `quiz-result` apresenta a pontuação final, a medalha correspondente ao desempenho e o resumo das respostas.
+
+* **Reinício:** O estudante pode utilizar a opção de refazer a atividade, reiniciando o estado do quiz para realizar uma nova tentativa.
+
+#### Principais Decisões Técnicas
+
+* **Composição via `lesson-page`:** Em vez de acoplar a teoria diretamente dentro do componente de perguntas, os componentes `micro-lesson` e `quiz` foram mantidos independentes e reunidos dentro da página `lesson-page`. Isso facilita a organização do layout em **CSS Grid** (duas colunas no desktop e coluna única no mobile) e permite reaproveitar cada bloco isoladamente.
+* **Gerenciamento de Estado Centralizado (`QuizService`):** Toda a lógica de negócio — índice da pergunta atual, alternativa selecionada, trava após confirmação, cálculo de pontuação e progresso — fica concentrada no `QuizService` (injetado via `inject()`). Dessa forma, o cabeçalho global (`AppComponent`) consome o progresso em tempo real para atualizar a barra amarela no topo sem acoplamento entre componentes irmãos.
+* **Proteção de Rotas (`quizCompletedGuard`):** A navegação entre a lição (`/`) e a tela de resultados (`/resultado`) é controlada pelo Angular Router com um *Functional Guard*. Caso o usuário tente acessar a rota de resultados diretamente pela URL sem ter concluído as 3 perguntas, o guard bloqueia o acesso e o redireciona de volta para a atividade.
+* **Conteúdo Desacoplado e Tipado (`models` + `[innerHTML]`):** Nenhum dado da microlição ou do quiz foi fixado diretamente nos templates HTML. Os textos explicativos são armazenados no TypeScript com tags semânticas (`<p>` e `<strong>`) para destacar conceitos-chave e renderizados via `[innerHTML]`, enquanto o feedback das questões utiliza tuplas tipadas `[boolean, string]` para controlar simultaneamente o estado visual (acerto/erro) e o texto explicativo.
+* **Feedback Visual Dinâmico na Tela de Resultados:** No componente `quiz-result`, um *getter* avalia a pontuação final do usuário para selecionar dinamicamente a medalha correspondente (`achievement.png`, `achievement2.png` ou `achievement3.png`), harmonizar a cor do círculo de destaque e atualizar o texto alternativo (`alt`) da imagem.
+
 ## Parte 2: Acessibilidade
 
 Para garantir que a interface seja utilizável por diferentes perfis de estudantes, incluindo pessoas que navegam via teclado ou tecnologias assistivas (leitores de tela), foram aplicadas as seguintes práticas de acessibilidade:
