@@ -71,7 +71,7 @@ O fluxo da aplicação é organizado em etapas sequenciais, desde a apresentaç�
 
 * **Validação e Feedback:** O serviço verifica se a alternativa selecionada está correta, atualiza a pontuação e registra o feedback correspondente. Após a confirmação, a resposta é bloqueada para evitar alterações, permitindo que o estudante avance para a próxima pergunta.
 
-* **Conclusão da Atividade:** Após responder às três perguntas, o serviço atualiza o estado de conclusão do quiz, permitindo a navegação para a rota `/resultado`.
+* **Conclusão da Atividade:** Após responder às três perguntas, o serviço atualiza o estado de conclusão do quiz, permitindo a navegação para a rota `/result`.
 
 * **Exibição dos Resultados:** O `quizCompletedGuard` verifica se a atividade foi concluída antes de permitir o acesso à rota de resultados. Em seguida, o componente `quiz-result` apresenta a pontuação final, a medalha correspondente ao desempenho e o resumo das respostas.
 
