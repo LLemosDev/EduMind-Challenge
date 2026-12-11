@@ -342,3 +342,18 @@ document.getElementById('formulario').addEventListener('submit', function(event)
     // Lógica do cálculo se mantém inalterada
 });
 ```
+
+## Declaração de Uso de Inteligência Artificial
+
+**Usei ferramentas de Inteligência Artificial neste desafio?** (X) Sim ( ) Não
+
+| Parte do desafio | Ferramenta de IA (nome e versão) | Finalidade de uso | O que foi modificado ou conferido posteriormente |
+|---|---|---|---|
+| Estrutura da tela | ChatGPT GPT-6 (OpenAI) | Gerar código | Mudanças em propriedades de elementos HTML |
+| Quiz | ChatGPT GPT-6 (OpenAI) | Revisar e melhorar código |  |
+| Quiz | ChatGPT GPT-6 (OpenAI) | Criticar e analisar decisões de arquitetura |  |
+| Quiz | ChatGPT GPT-6 (OpenAI) | Explicar conceitos |  |
+| Estilo e responsividade | Gemini 4 Hydrogen | Gerar código | Pequenas mudanças em propriedades do CSS |
+| Acessibilidade | Gemini 4 Hydrogen | Gerar código |  |
+| README | Gemini 4 Hydrogen e ChatGPT GPT-6 (OpenAI) | Ajuda na escrita da documentação | Ajuste de algumas explicações e decisões de arquitetura |
+| Relatório de testes | ChatGPT GPT-6 (OpenAI) | Analisar e validar os erros que eu encontrei |  |
