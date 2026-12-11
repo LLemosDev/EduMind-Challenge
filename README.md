@@ -110,7 +110,7 @@ Para garantir que a interface seja utilizável por diferentes perfis de estudant
   * **Cabeçalho e Barra de Progresso Fixos Apenas no Mobile (`position: sticky`):** Como o empilhamento vertical no celular exige rolagem para percorrer a microlição e o quiz, o cabeçalho com o título da trilha e a barra de progresso foi fixado no topo com `position: sticky; top: 0` e sombra sutil, mantendo o senso de localização e avanço sempre visível sem sobrepor o conteúdo inicial. No desktop (`>= 768px`), a *media query* retorna o cabeçalho para `position: static` e compacta os espaçamentos verticais da tela de resultados para que todo o resumo caiba na altura da janela sem rolagem desnecessária.
   * **Tipografia Fluida:** Uso de unidades relativas (`rem`) para fontes e espaçamentos, combinadas com `hyphens: auto` nos parágrafos justificados para evitar lacunas exageradas entre palavras em telas estreitas.
 
-## 3. Relatório de Testes
+## Parte 3: Relatório de Testes
 
 Defeitos encontrados no arquivo `pagina_teste.html`, acompanhados dos passos para reproduzi-los, resultado esperado, resultado obtido, gravidade, dispositivo/navegador utilizado e uma possível solução para o problema
 
