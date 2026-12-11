@@ -361,3 +361,4 @@ document.getElementById('formulario').addEventListener('submit', function(event)
 | Acessibilidade | Gemini 4 Hydrogen | Gerar código |  |
 | README | Gemini 4 Hydrogen e ChatGPT GPT-6 (OpenAI) | Ajuda na escrita da documentação | Ajuste de algumas explicações e decisões de arquitetura |
 | Relatório de testes | ChatGPT GPT-6 (OpenAI) | Analisar e validar os erros que eu encontrei |  |
+| Resultado do Quiz | Nano Banana 3 (Gemini) | Geração das imagens `achievement3.png` e `achievement2.png` |  |
